@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>B2 Pflege TELC App</title>
+<style>
+body { font-family: Arial; margin:0; background:#f4f6f7; text-align:center;}
+header { background:#2c3e50; color:white; padding:15px;}
+button { margin:5px; padding:10px; cursor:pointer; }
+.section { display:none; padding:20px;}
+.active { display:block;}
+.card { background:white; padding:15px; margin:10px auto; max-width:600px; border-radius:10px;}
+.correct { color:green;}
+.wrong { color:red;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Welcome Amberg students!</h1>
+<h2>🧠 B2 Pflege TELC Trainer</h2>
+</header>
+
+<div>
+<button onclick="show('vocab')">Wortschatz</button>
+<button onclick="show('writing')">Schreiben</button>
+<button onclick="show('grammar')">Sprachbausteine</button>
+<button onclick="show('speaking')">Speaking</button>
+</div>
+
+<!-- ================= VOCAB ================= -->
+<div id="vocab" class="section active">
+<h2>🧠 Wortschatz Flashcards</h2>
+
+<div class="card">
+<p id="word"></p>
+<input id="answer" placeholder="Your answer">
+<br>
+<button onclick="checkVocab()">Check</button>
+<p id="feedback"></p>
+</div>
+
+<button onclick="nextWord()">Next</button>
+</div>
+
+<!-- ================= WRITING ================= -->
+<div id="writing" class="section">
+<h2>✍️ Schreiben</h2>
+
+<div class="card">
+<p><b>Situation:</b> Patient beschwert sich über Schmerzen.</p>
+<p><b>Task:</b> Schreiben Sie einen Pflegebericht.</p>
+
+<button onclick="showWriting()">Show Answer</button>
+<p id="writingAnswer"></p>
+</div>
+</div>
+
+<!-- ================= GRAMMAR ================= -->
+<div id="grammar" class="section">
+<h2>🧩 Sprachbausteine</h2>
+
+<div class="card">
+<p>Ich ______ den Patienten. (beobachten)</p>
+<input id="gAnswer">
+<br>
+<button onclick="checkGrammar()">Check</button>
+<p id="gFeedback"></p>
+</div>
+</div>
+
+<!-- ================= SPEAKING ================= -->
+<div id="speaking" class="section">
+<h2>🗣️ Speaking</h2>
+
+<div class="card">
+<p>Situation: Patient hat Atemnot.</p>
+<button onclick="showSpeaking()">Show Answer</button>
+<p id="sAnswer"></p>
+</div>
+</div>
+
+<!-- ================= EXTRA ================= -->
+<div class="section" id="extra">
+<h2>🎤 Kurzvortrag</h2>
+<button onclick="vortrag()">Generate</button>
+<p id="vortrag"></p>
+
+<h2>🔍 Word Hunt</h2>
+<p>Find: Patient, Pflege, Medikament</p>
+<p>Der Patient bekommt ein Medikament. Die Pflege hilft.</p>
+</div>
+
+<footer>
+<h2>German shepherd 🐕</h2>
+</footer>
+
+<script>
+
+// ================= NAVIGATION =================
+function show(id){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+// ================= VOCAB (500-ready system) =================
+const vocab = [
+{de:"der Patient", en:"patient", article:"der", sentence:"Der Patient hat Fieber.", trans:"The patient has fever."},
+{de:"die Pflege", en:"care", article:"die", sentence:"Die Pflege ist wichtig.", trans:"Care is important."},
+{de:"das Medikament", en:"medication", article:"das", sentence:"Ich gebe das Medikament.", trans:"I give the medication."},
+{de:"beobachten", en:"observe", article:"", sentence:"Ich beobachte den Patienten.", trans:"I observe the patient."},
+{de:"die Therapie", en:"therapy", article:"die", sentence:"Die Therapie beginnt heute.", trans:"The therapy starts today."}
+];
+
+// 👉 You can expand this array to 500 items easily
+
+let current = 0;
+
+function nextWord(){
+current = Math.floor(Math.random()*vocab.length);
+document.getElementById("word").innerText = vocab[current].de;
+document.getElementById("feedback").innerHTML="";
+}
+
+function checkVocab(){
+let user = document.getElementById("answer").value.toLowerCase();
+let correct = vocab[current].en;
+
+if(user === correct){
+document.getElementById("feedback").innerHTML =
+"<span class='correct'>✅ Correct</span><br>EN: "+correct+"<br>"+vocab[current].sentence+"<br>"+vocab[current].trans;
+} else {
+document.getElementById("feedback").innerHTML =
+"<span class='wrong'>❌ Wrong</span><br>Correct: "+correct+"<br>EN: "+correct+"<br>"+vocab[current].sentence+"<br>"+vocab[current].trans;
+}
+}
+
+// ================= WRITING =================
+function showWriting(){
+document.getElementById("writingAnswer").innerHTML =
+"Der Patient klagt über Schmerzen. Ich habe den Zustand beobachtet und dokumentiert. Der Arzt wurde informiert.<br><br>EN: The patient complains of pain. I observed and documented the condition. The doctor was informed.";
+}
+
+// ================= GRAMMAR =================
+function checkGrammar(){
+let ans = document.getElementById("gAnswer").value;
+
+if(ans==="beobachte"){
+document.getElementById("gFeedback").innerHTML =
+"✅ Correct<br>EN: observe";
+} else {
+document.getElementById("gFeedback").innerHTML =
+"❌ Wrong → beobachte<br>EN: observe";
+}
+}
+
+// ================= SPEAKING =================
+function showSpeaking(){
+document.getElementById("sAnswer").innerHTML =
+"Der Patient hat Atemnot. Ich messe den Puls und informiere den Arzt.<br><br>EN: The patient has shortness of breath. I measure the pulse and inform the doctor.";
+}
+
+// ================= EXTRA =================
+function vortrag(){
+document.getElementById("vortrag").innerHTML =
+"Die Pflege umfasst Hygiene, Therapie und Betreuung. Wir dokumentieren alles genau.<br><br>EN: Nursing includes hygiene, therapy and care. We document everything carefully.";
+}
+
+// INIT
+nextWord();
+
+</script>
+
+</body>
+</html>
